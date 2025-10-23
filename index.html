@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LogoMaster Pro - Plataforma Profissional de Design</title>
+    <meta name="description" content="Plataforma profissional de criação de logos. IA, templates exclusivos, editor avançado e sistema completo para designers.">
+    <meta name="keywords" content="criar logo profissional, design gráfico, identidade visual, editor logo online, plataforma design">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Barra de Status Pro -->
+    <div class="pro-status-bar">
+        <div class="container">
+            <span>🚀 <strong>MODO PROFISSIONAL ATIVO</strong> - Recursos Ilimitados</span>
+            <span id="liveStats">📊 <span id="onlineUsers">0</span> designers online</span>
+        </div>
+    </div>
+
+    <!-- Header Profissional -->
+    <header class="pro-header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo-brand">
+                    <h1><i class="fas fa-crown"></i> LogoMaster <span class="pro-badge">PRO</span></h1>
+                    <p>Plataforma Profissional de Design</p>
+                </div>
+                <nav class="pro-nav">
+                    <a href="#editor" class="nav-link active"><i class="fas fa-pen-fancy"></i> Editor</a>
+                    <a href="#templates" class="nav-link"><i class="fas fa-images"></i> Templates</a>
+                    <a href="#galeria" class="nav-link"><i class="fas fa-photo-video"></i> Galeria</a>
+                    <a href="#recursos" class="nav-link"><i class="fas fa-tools"></i> Recursos</a>
+                    <button class="btn-pro" onclick="abrirPainelAdmin()"><i class="fas fa-user-shield"></i> Painel Admin</button>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Editor Avançado -->
+        <section id="editor" class="pro-section">
+            <div class="section-header">
+                <h2><i class="fas fa-magic"></i> Editor Profissional</h2>
+                <div class="toolbar-pro">
+                    <button class="tool-btn" onclick="salvarProjeto()"><i class="fas fa-save"></i> Salvar</button>
+                    <button class="tool-btn" onclick="carregarProjeto()"><i class="fas fa-folder-open"></i> Abrir</button>
+                    <button class="tool-btn" onclick="exportarPNG()"><i class="fas fa-download"></i> PNG</button>
+                    <button class="tool-btn" onclick="exportarSVG()"><i class="fas fa-file-export"></i> SVG</button>
+                    <button class="tool-btn" onclick="limparTudo()"><i class="fas fa-broom"></i> Limpar</button>
+                </div>
+            </div>
+
+            <div class="editor-advanced">
+                <!-- Painel de Controles -->
+                <div class="controls-panel">
+                    <!-- Navegação por Abas -->
+                    <div class="tabs">
+                        <button class="tab-btn active" onclick="abrirTab('tab-texto')">Texto</button>
+                        <button class="tab-btn" onclick="abrirTab('tab-elementos')">Elementos</button>
+                        <button class="tab-btn" onclick="abrirTab('tab-efeitos')">Efeitos</button>
+                        <button class="tab-btn" onclick="abrirTab('tab-camadas')">Camadas</button>
+                    </div>
+
+                    <!-- Conteúdo das Abas -->
+                    <div class="tab-content">
+                        <!-- Aba Texto -->
+                        <div id="tab-texto" class="tab-pane active">
+                            <div class="control-group">
+                                <label><i class="fas fa-font"></i> Texto Principal</label>
+                                <input type="text" id="textoPrincipal" placeholder="Nome da Empresa" value="SUA MARCA">
+                                <input type="text" id="sloganTexto" placeholder="Slogan (opcional)" value="SEU SLOGAN AQUI">
+                            </div>
+
+                            <div class="control-group">
+                                <label><i class="fas fa-palette"></i> Cores</label>
+                                <div class="color-picker-group">
+                                    <div class="color-option">
+                                        <input type="color" id="corPrimaria" value="#2D5BFF">
+                                        <span>Primária</span>
+                                    </div>
+                                    <div class="color-option">
+                                        <input type="color" id="corSecundaria" value="#FF6B35">
+                                        <span>Secundária</span>
+                                    </div>
+                                    <div class="color-option">
+                                        <input type="color" id="corFundo" value="#FFFFFF">
+                                        <span>Fundo</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="control-group">
+                                <label><i class="fas fa-text-height"></i> Tipografia</label>
+                                <select id="fonteSelecao" class="font-selector">
+                                    <option value="'Montserrat', sans-serif">Montserrat</option>
+                                    <option value="'Poppins', sans-serif">Poppins</option>
+                                    <option value="'Playfair Display', serif">Playfair Display</option>
+                                    <option value="'Roboto', sans-serif">Roboto</option>
+                                    <option value="'Lato', sans-serif">Lato</option>
+                                    <option value="'Open Sans', sans-serif">Open Sans</option>
+                                </select>
+                                
+                                <div class="font-controls">
+                                    <button class="font-btn" onclick="aplicarNegrito()"><i class="fas fa-bold"></i></button>
+                                    <button class="font-btn" onclick="aplicarItalico()"><i class="fas fa-italic"></i></button>
+                                    <button class="font-btn" onclick="aplicarMaiusculas()"><i class="fas fa-text-height"></i></button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Aba Elementos -->
+                        <div id="tab-elementos" class="tab-pane">
+                            <div class="elements-library">
+                                <h4><i class="fas fa-shapes"></i> Biblioteca de Elementos</h4>
+                                
+                                <div class="elements-grid">
+                                    <div class="element-category">
+                                        <h5>Formas Básicas</h5>
+                                        <div class="elements-row">
+                                            <button class="element-btn" onclick="adicionarForma('circulo')">●</button>
+                                            <button class="element-btn" onclick="adicionarForma('quadrado')">■</button>
+                                            <button class="element-btn" onclick="adicionarForma('triangulo')">▲</button>
+                                            <button class="element-btn" onclick="adicionarForma('linha')">―</button>
+                                        </div>
+                                    </div>
+
+                                    <div class="element-category">
+                                        <h5>Símbolos</h5>
+                                        <div class="elements-row">
+                                            <button class="element-btn" onclick="adicionarSimbolo('estrela')">★</button>
+                                            <button class="element-btn" onclick="adicionarSimbolo('coracao')">♥</button>
+                                            <button class="element-btn" onclick="adicionarSimbolo('seta')">→</button>
+                                            <button class="element-btn" onclick="adicionarSimbolo('check')">✓</button>
+                                        </div>
+                                    </div>
+
+                                    <div class="element-category">
+                                        <h5>Ícones Profissionais</h5>
+                                        <div class="elements-row">
+                                            <button class="element-btn" onclick="adicionarIcone('coroa')"><i class="fas fa-crown"></i></button>
+                                            <button class="element-btn" onclick="adicionarIcone('fogo')"><i class="fas fa-fire"></i></button>
+                                            <button class="element-btn" onclick="adicionarIcone('raio')"><i class="fas fa-bolt"></i></button>
+                                            <button class="element-btn" onclick="adicionarIcone('escudo')"><i class="fas fa-shield-alt"></i></button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Aba Efeitos -->
+                        <div id="tab-efeitos" class="tab-pane">
+                            <div class="effects-panel">
+                                <h4><i class="fas fa-wand-magic-sparkles"></i> Efeitos Visuais</h4>
+                                
+                                <div class="effect-controls">
+                                    <div class="effect-group">
+                                        <label>Sombra</label>
+                                        <input type="range" id="sombraSlider" min="0" max="20" value="0" onchange="aplicarSombra(this.value)">
+                                        <span id="sombraValue">0px</span>
+                                    </div>
+
+                                    <div class="effect-group">
+                                        <label>Brilho</label>
+                                        <input type="range" id="brilhoSlider" min="0" max="100" value="0" onchange="aplicarBrilho(this.value)">
+                                        <span id="brilhoValue">0%</span>
+                                    </div>
+
+                                    <div class="effect-group">
+                                        <label>Opacidade</label>
+                                        <input type="range" id="opacidadeSlider" min="0" max="100" value="100" onchange="aplicarOpacidade(this.value)">
+                                        <span id="opacidadeValue">100%</span>
+                                    </div>
+
+                                    <button class="effect-btn" onclick="aplicarGradiente()"><i class="fas fa-fill-drip"></i> Gradiente</button>
+                                    <button class="effect-btn" onclick="aplicarBordas()"><i class="fas fa-square"></i> Bordas</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Aba Camadas -->
+                        <div id="tab-camadas" class="tab-pane">
+                            <div class="layers-panel">
+                                <h4><i class="fas fa-layer-group"></i> Gerenciador de Camadas</h4>
+                                <div id="listaCamadas" class="layers-list">
+                                    <!-- Camadas serão adicionadas dinamicamente -->
+                                </div>
+                                <div class="layer-actions">
+                                    <button class="layer-btn" onclick="novaCamada()"><i class="fas fa-plus"></i> Nova</button>
+                                    <button class="layer-btn" onclick="duplicarCamada()"><i class="fas fa-copy"></i> Duplicar</button>
+                                    <button class="layer-btn" onclick="removerCamada()"><i class="fas fa-trash"></i> Remover</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Área de Visualização -->
+                <div class="preview-panel">
+                    <div class="preview-container">
+                        <canvas id="canvasPro" width="800" height="600"></canvas>
+                    </div>
+                    
+                    <!-- Controles de Zoom -->
+                    <div class="zoom-controls">
+                        <button class="zoom-btn" onclick="zoomOut()"><i class="fas fa-search-minus"></i></button>
+                        <span id="zoomLevel">100%</span>
+                        <button class="zoom-btn" onclick="zoomIn()"><i class="fas fa-search-plus"></i></button>
+                        <button class="zoom-btn" onclick="zoomReset()"><i class="fas fa-expand"></i></button>
+                    </div>
+
+                    <!-- Ações Rápidas -->
+                    <div class="quick-actions">
+                        <button class="action-btn primary" onclick="exportarProjeto()">
+                            <i class="fas fa-file-export"></i> Exportar Projeto
+                        </button>
+                        <button class="action-btn secondary" onclick="gerarMockups()">
+                            <i class="fas fa-cube"></i> Gerar Mockups
+                        </button>
+                        <button class="action-btn success" onclick="salvarGaleria()">
+                            <i class="fas fa-save"></i> Salvar na Galeria
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Templates Profissionais -->
+        <section id="templates" class="pro-section">
+            <div class="section-header">
+                <h2><i class="fas fa-gem"></i> Templates Exclusivos</h2>
+                <div class="template-filters">
+                    <button class="filter-btn active" onclick="filtrarTemplates('todos')">Todos</button>
+                    <button class="filter-btn" onclick="filtrarTemplates('minimalista')">Minimalista</button>
+                    <button class="filter-btn" onclick="filtrarTemplates('moderno')">Moderno</button>
+                    <button class="filter-btn" onclick="filtrarTemplates('vintage')">Vintage</button>
+                    <button class="filter-btn" onclick="filtrarTemplates('negocios')">Negócios</button>
+                </div>
+            </div>
+
+            <div class="templates-grid" id="gridTemplates">
+                <!-- Templates serão carregados dinamicamente -->
+            </div>
+        </section>
+
+        <!-- Galeria Avançada -->
+        <section id="galeria" class="pro-section">
+            <div class="section-header">
+                <h2><i class="fas fa-photo-video"></i> Galeria de Projetos</h2>
+                <div class="gallery-actions">
+                    <input type="text" id="buscarProjeto" placeholder="Buscar projeto..." onkeyup="buscarProjetos()">
+                    <select id="ordenarProjetos" onchange="ordenarProjetos()">
+                        <option value="recentes">Mais Recentes</option>
+                        <option value="antigos">Mais Antigos</option>
+                        <option value="nome">Por Nome</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="gallery-pro" id="galeriaProjetos">
+                <!-- Projetos serão carregados dinamicamente -->
+            </div>
+        </section>
+
+        <!-- Recursos Avançados -->
+        <section id="recursos" class="pro-section">
+            <div class="section-header">
+                <h2><i class="fas fa-rocket"></i> Recursos Profissionais</h2>
+            </div>
+
+            <div class="features-grid">
+                <div class="feature-card pro">
+                    <div class="feature-icon">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <h3>IA Generativa</h3>
+                    <p>Gere logos automaticamente com inteligência artificial baseada em seu nicho.</p>
+                    <button class="feature-btn" onclick="ativarIA()">Ativar IA</button>
+                </div>
+
+                <div class="feature-card pro">
+                    <div class="feature-icon">
+                        <i class="fas fa-palette"></i>
+                    </div>
+                    <h3>Paletas de Cores</h3>
+                    <p>Biblioteca com +1000 paletas de cores profissionais e harmonizadas.</p>
+                    <button class="feature-btn" onclick="abrirPaletas()">Explorar</button>
+                </div>
+
+                <div class="feature-card pro">
+                    <div class="feature-icon">
+                        <i class="fas fa-font"></i>
+                    </div>
+                    <h3>Tipografia Avançada</h3>
+                    <p>Acesso a +500 fontes profissionais Google Fonts e exclusivas.</p>
+                    <button class="feature-btn" onclick="abrirFontes()">Ver Fontes</button>
+                </div>
+
+                <div class="feature-card pro">
+                    <div class="feature-icon">
+                        <i class="fas fa-cube"></i>
+                    </div>
+                    <h3>Mockups 3D</h3>
+                    <p>Visualize seu logo em produtos reais com renderização 3D avançada.</p>
+                    <button class="feature-btn" onclick="abrirMockups3D()">3D Preview</button>
+                </div>
+
+                <div class="feature-card pro">
+                    <div class="feature-icon">
+                        <i class="fas fa-history"></i>
+                    </div>
+                    <h3>Histórico Ilimitado</h3>
+                    <p>Controle de versões completo com histórico de todas as alterações.</p>
+                    <button class="feature-btn" onclick="abrirHistorico()">Ver Histórico</button>
+                </div>
+
+                <div class="feature-card pro">
+                    <div class="feature-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3>Colaboração em Tempo Real</h3>
+                    <p>Trabalhe com sua equipe simultaneamente no mesmo projeto.</p>
+                    <button class="feature-btn" onclick="ativarColaboracao()">Colaborar</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer Profissional -->
+    <footer class="pro-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4><i class="fas fa-crown"></i> LogoMaster Pro</h4>
+                    <p>Plataforma profissional para designers criarem identidades visuais incríveis.</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Recursos</h4>
+                    <a href="#"><i class="fas fa-pen-fancy"></i> Editor Avançado</a>
+                    <a href="#"><i class="fas fa-images"></i> Templates</a>
+                    <a href="#"><i class="fas fa-cloud-download-alt"></i> Exportação</a>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Suporte</h4>
+                    <a href="#" onclick="abrirWhatsApp('Suporte Técnico')"><i class="fas fa-headset"></i> Suporte</a>
+                    <a href="#" onclick="abrirWhatsApp('Tutoriais')"><i class="fas fa-book"></i> Tutoriais</a>
+                    <a href="#" onclick="abrirW
